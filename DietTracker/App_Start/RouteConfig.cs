@@ -1,8 +1,8 @@
-using System;
-using System.Collections.Generic;
 using System.Web;
 using System.Web.Routing;
+using System.Web.UI;
 using Microsoft.AspNet.FriendlyUrls;
+using Microsoft.AspNet.FriendlyUrls.Resolvers;
 
 namespace DietTracker
 {
@@ -12,7 +12,15 @@ namespace DietTracker
         {
             var settings = new FriendlyUrlSettings();
             settings.AutoRedirectMode = RedirectMode.Permanent;
-            routes.EnableFriendlyUrls(settings);
+            routes.EnableFriendlyUrls(settings, new ResponsiveFriendlyUrlResolver());
+        }
+
+        private sealed class ResponsiveFriendlyUrlResolver : WebFormsFriendlyUrlResolver
+        {
+            protected override bool TrySetMobileMasterPage(HttpContextBase httpContext, Page page, string mobileSuffix)
+            {
+                return false;
+            }
         }
     }
 }

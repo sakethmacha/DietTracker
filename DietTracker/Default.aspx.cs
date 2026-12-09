@@ -11,7 +11,22 @@ namespace DietTracker
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+            lblPageInfo.Text = "IsPostBack: " + IsPostBack;
 
+            if (!IsPostBack)
+            {
+                lblWelcome.Text = "Welcome to Diet Tracker";
+
+                ddlMeal.Items.Add("Breakfast");
+                ddlMeal.Items.Add("Lunch");
+                ddlMeal.Items.Add("Dinner");
+                ddlMeal.Items.Add("Snacks");
+            }
+        }
+
+        protected void btnClick_Click(object sender, EventArgs e)
+        {
+            lblWelcome.Text = "Selected Meal: " + ddlMeal.SelectedValue;
         }
     }
 }
